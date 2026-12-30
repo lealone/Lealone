@@ -23,14 +23,12 @@ public class HttpServerConnection extends TransferConnection {
     public HttpServerConnection(HttpServer httpServer, WritableChannel channel, Scheduler scheduler) {
         super(channel, true);
         this.httpServer = httpServer;
-        NioEndpoint endpoint = (NioEndpoint) (httpServer.getProtocolHandler().getEndpoint());
-        socketWrapper = endpoint.createSocketWrapper(writableChannel.getSocketChannel());
         NetEventLoop netEventLoop = (NetEventLoop) scheduler.getNetEventLoop();
-        socketWrapper.setSelector(netEventLoop.getSelector());
-        socketWrapper.setSchedulerId(scheduler.getId());
-        socketWrapper.setScheduler(scheduler);
         netEventLoop.setPreferBatchWrite(true);
-
+        NioEndpoint endpoint = (NioEndpoint) httpServer.getProtocolHandler().getEndpoint();
+        socketWrapper = endpoint.createSocketWrapper(writableChannel.getSocketChannel());
+        socketWrapper.setSelector(netEventLoop.getSelector());
+        socketWrapper.setScheduler(scheduler);
         socketWrapper.setGlobalWritableChannel(
                 new GlobalWritableChannel(channel, scheduler.getOutputBuffer()));
     }

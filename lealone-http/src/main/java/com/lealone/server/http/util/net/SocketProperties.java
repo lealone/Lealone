@@ -40,16 +40,6 @@ public class SocketProperties {
     private static final StringManager sm = StringManager.getManager(SocketProperties.class);
 
     /**
-     * Enable/disable poller event cache, this bounded cache stores PollerEvent objects to reduce GC for the poller
-     * <p>
-     * Default is 0<br>
-     * -1 is unlimited<br>
-     * 0 is disabled<br>
-     * &gt;0 the max number of objects to keep in cache.
-     */
-    protected int eventCache = 0;
-
-    /**
      * Enable/disable direct buffers for the network buffers. Default value is disabled.
      */
     protected boolean directBuffer = false;
@@ -316,10 +306,6 @@ public class SocketProperties {
         return bufferPoolSize;
     }
 
-    public int getEventCache() {
-        return eventCache;
-    }
-
     public int getAppReadBufSize() {
         return appReadBufSize;
     }
@@ -398,10 +384,6 @@ public class SocketProperties {
 
     public void setBufferPoolSize(int bufferPoolSize) {
         this.bufferPoolSize = bufferPoolSize;
-    }
-
-    public void setEventCache(int eventCache) {
-        this.eventCache = eventCache;
     }
 
     public void setAppReadBufSize(int appReadBufSize) {

@@ -157,11 +157,6 @@ public abstract class AbstractEndpoint<S, U> {
     protected volatile boolean paused = false;
 
     /**
-     * Are we using an internal executor
-     */
-    protected volatile boolean internalExecutor = true;
-
-    /**
      * Socket properties
      */
     protected final SocketProperties socketProperties = new SocketProperties();
@@ -705,33 +700,6 @@ public abstract class AbstractEndpoint<S, U> {
 
     public void setUseSendfile(boolean useSendfile) {
         this.useSendfile = useSendfile;
-    }
-
-    /**
-     * Time to wait for the internal executor (if used) to terminate when the endpoint is stopped in milliseconds.
-     * Defaults to 5000 (5 seconds).
-     */
-    private long executorTerminationTimeoutMillis = 5000;
-
-    public long getExecutorTerminationTimeoutMillis() {
-        return executorTerminationTimeoutMillis;
-    }
-
-    public void setExecutorTerminationTimeoutMillis(long executorTerminationTimeoutMillis) {
-        this.executorTerminationTimeoutMillis = executorTerminationTimeoutMillis;
-    }
-
-    /**
-     * Priority of the acceptor threads.
-     */
-    protected int acceptorThreadPriority = Thread.NORM_PRIORITY;
-
-    public void setAcceptorThreadPriority(int acceptorThreadPriority) {
-        this.acceptorThreadPriority = acceptorThreadPriority;
-    }
-
-    public int getAcceptorThreadPriority() {
-        return acceptorThreadPriority;
     }
 
     private int maxConnections = 8 * 1024;

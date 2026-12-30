@@ -58,10 +58,10 @@ public class NioSocketWrapper extends SocketWrapper<NioChannel> {
     private long lastRead = System.currentTimeMillis();
     private long lastWrite = lastRead;
 
-    final Object readLock;
-    volatile boolean readBlocking = false;
-    final Object writeLock;
-    volatile boolean writeBlocking = false;
+    private final Object readLock;
+    private volatile boolean readBlocking = false;
+    private final Object writeLock;
+    private volatile boolean writeBlocking = false;
 
     public NioSocketWrapper(NioChannel channel, NioEndpoint endpoint) {
         super(channel, endpoint);

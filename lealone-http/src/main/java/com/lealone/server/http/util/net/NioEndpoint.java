@@ -60,11 +60,6 @@ public class NioEndpoint extends AbstractNetworkChannelEndpoint<NioChannel, Sock
     private volatile ServerSocketChannel serverSock = null;
 
     /**
-     * Cache for poller events
-     */
-    private SynchronizedStack<PollerEvent> eventCache;
-
-    /**
      * Bytebuffer cache, each channel holds a set of buffers (two, except for SSL holds four)
      */
     private SynchronizedStack<NioChannel> nioChannels;
@@ -111,16 +106,6 @@ public class NioEndpoint extends AbstractNetworkChannelEndpoint<NioChannel, Sock
 
     public void setUnixDomainSocketPathPermissions(String unixDomainSocketPathPermissions) {
         this.unixDomainSocketPathPermissions = unixDomainSocketPathPermissions;
-    }
-
-    private long selectorTimeout = 1000;
-
-    public void setSelectorTimeout(long timeout) {
-        this.selectorTimeout = timeout;
-    }
-
-    public long getSelectorTimeout() {
-        return this.selectorTimeout;
     }
 
     // --------------------------------------------------------- Public Methods
@@ -199,15 +184,10 @@ public class NioEndpoint extends AbstractNetworkChannelEndpoint<NioChannel, Sock
      */
     @Override
     public void startInternal() throws Exception {
-
         if (!running) {
             running = true;
             paused = false;
 
-            if (socketProperties.getEventCache() != 0) {
-                eventCache = new SynchronizedStack<>(SynchronizedStack.DEFAULT_SIZE,
-                        socketProperties.getEventCache());
-            }
             int actualBufferPool = socketProperties
                     .getActualBufferPool(isSSLEnabled() ? getSniParseLimit() * 2 : 0);
             if (actualBufferPool != 0) {
@@ -226,10 +206,6 @@ public class NioEndpoint extends AbstractNetworkChannelEndpoint<NioChannel, Sock
         }
         if (running) {
             running = false;
-            if (eventCache != null) {
-                eventCache.clear();
-                eventCache = null;
-            }
             if (nioChannels != null) {
                 NioChannel socket;
                 while ((socket = nioChannels.pop()) != null) {
@@ -299,8 +275,8 @@ public class NioEndpoint extends AbstractNetworkChannelEndpoint<NioChannel, Sock
      *
      * @param socket The socket channel
      *
-     * @return <code>true</code> if the socket was correctly configured and processing may continue, <code>false</code>
-     *             if the socket needs to be close immediately
+     * @return <code>true</code> if the socket was correctly configured and processing may continue,
+     *          <code>false</code> if the socket needs to be close immediately
      */
     @Override
     protected boolean setSocketOptions(SocketChannel socket) {
@@ -331,7 +307,7 @@ public class NioEndpoint extends AbstractNetworkChannelEndpoint<NioChannel, Sock
 
             socketWrapper.setReadTimeout(getConnectionTimeout());
             socketWrapper.setWriteTimeout(getConnectionTimeout());
-            socketWrapper.setKeepAliveLeft(NioEndpoint.this.getMaxKeepAliveRequests());
+            socketWrapper.setKeepAliveLeft(getMaxKeepAliveRequests());
             return true;
         } catch (Throwable t) {
             ExceptionUtils.handleThrowable(t);
@@ -399,44 +375,6 @@ public class NioEndpoint extends AbstractNetworkChannelEndpoint<NioChannel, Sock
             return new SecureNioChannel(buffer, this);
         }
         return new NioChannel(buffer);
-    }
-
-    // ----------------------------------------------------- Poller Inner Classes
-
-    /**
-     * PollerEvent, cacheable object for poller events to avoid GC
-     */
-    public static class PollerEvent {
-
-        private NioSocketWrapper socketWrapper;
-        private int interestOps;
-
-        public PollerEvent(NioSocketWrapper socketWrapper, int intOps) {
-            reset(socketWrapper, intOps);
-        }
-
-        public void reset(NioSocketWrapper socketWrapper, int intOps) {
-            this.socketWrapper = socketWrapper;
-            interestOps = intOps;
-        }
-
-        public NioSocketWrapper getSocketWrapper() {
-            return socketWrapper;
-        }
-
-        public int getInterestOps() {
-            return interestOps;
-        }
-
-        public void reset() {
-            reset(null, 0);
-        }
-
-        @Override
-        public String toString() {
-            return "Poller event: socket [" + socketWrapper.getSocket() + "], socketWrapper ["
-                    + socketWrapper + "], interestOps [" + interestOps + "]";
-        }
     }
 
     // ----------------------------------------------- SendfileData Inner Class

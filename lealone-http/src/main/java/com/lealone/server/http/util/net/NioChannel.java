@@ -38,8 +38,8 @@ public class NioChannel implements ByteChannel, ScatteringByteChannel, Gathering
     protected static final ByteBuffer emptyBuf = ByteBuffer.allocate(0);
 
     protected final SocketBufferHandler bufHandler;
-    protected SocketChannel sc = null;
-    protected NioSocketWrapper socketWrapper = null;
+    protected SocketChannel sc;
+    protected NioSocketWrapper socketWrapper;
 
     public NioChannel(SocketBufferHandler bufHandler) {
         this.bufHandler = bufHandler;

@@ -41,16 +41,6 @@ public class Http11NioProtocol extends AbstractHttp11Protocol<NioChannel> {
         return log;
     }
 
-    // -------------------- Pool setup --------------------
-
-    public void setSelectorTimeout(long timeout) {
-        ((NioEndpoint) getEndpoint()).setSelectorTimeout(timeout);
-    }
-
-    public long getSelectorTimeout() {
-        return ((NioEndpoint) getEndpoint()).getSelectorTimeout();
-    }
-
     @Override
     protected String getNamePrefix() {
         if (isSSLEnabled()) {

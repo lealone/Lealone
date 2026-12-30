@@ -430,24 +430,6 @@ public abstract class AbstractProtocol<S> implements ProtocolHandler {
         endpoint.setConnectionTimeout(timeout);
     }
 
-    /**
-     * Sets the acceptor thread priority.
-     *
-     * @param threadPriority The thread priority
-     */
-    public void setAcceptorThreadPriority(int threadPriority) {
-        endpoint.setAcceptorThreadPriority(threadPriority);
-    }
-
-    /**
-     * Gets the acceptor thread priority.
-     *
-     * @return the acceptor thread priority
-     */
-    public int getAcceptorThreadPriority() {
-        return endpoint.getAcceptorThreadPriority();
-    }
-
     // ---------------------------------------------------------- Public methods
 
     /**

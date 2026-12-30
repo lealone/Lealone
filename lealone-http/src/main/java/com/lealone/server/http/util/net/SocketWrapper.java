@@ -1349,10 +1349,6 @@ public abstract class SocketWrapper<E> {
         return schedulerId;
     }
 
-    public void setSchedulerId(int schedulerId) {
-        this.schedulerId = schedulerId;
-    }
-
     private Scheduler scheduler;
 
     public Scheduler getScheduler() {
@@ -1361,6 +1357,7 @@ public abstract class SocketWrapper<E> {
 
     public void setScheduler(Scheduler scheduler) {
         this.scheduler = scheduler;
+        this.schedulerId = scheduler.getId();
     }
 
     private GlobalWritableChannel globalWritableChannel;
